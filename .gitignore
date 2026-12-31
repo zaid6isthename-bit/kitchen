@@ -1,0 +1,6 @@
+*.blend1
+*.pyc
+__pycache__/
+.vercel/
+Thumbs.db
+.DS_Store

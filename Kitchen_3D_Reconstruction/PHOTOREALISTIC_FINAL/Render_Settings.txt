@@ -1,0 +1,20 @@
+CYCLES RENDER SETTINGS (M7)
+===========================
+Render Mode: FINAL PRODUCTION (QHD/3K Hero/Main/Hob + 1080p HD @ 96 samples)
+Engine: CYCLES
+Device: CPU
+View Transform: AgX
+Look: AgX - Medium High Contrast
+Exposure: -0.260
+Adaptive Sampling: True (threshold=0.0250)
+Denoising: True (OPENIMAGEDENOISE, passes=RGB_ALBEDO_NORMAL)
+Bounces: Max=8, Diffuse=4, Glossy=4, Transmission=6, Transparent=8
+Sample Clamp Indirect: 10.0
+Suite Outputs:
+  - Hero Portrait (1600x2844 @ 192 samples, threshold=0.015): Kitchen_Hero_Render.png
+  - Top View Portrait (1080x1920 @ 112 samples, threshold=0.022): Kitchen_Top_View.png
+  - Main Perspective (2560x1440 @ 192 samples, threshold=0.015): Kitchen_Main_Perspective.png
+  - Perspectives (1920x1080 @ 112 samples, threshold=0.022): Kitchen_Left_Perspective.png, Kitchen_Right_Perspective.png, Kitchen_Rear_Perspective.png
+  - Hob Closeup (2560x1440 @ 128 samples, threshold=0.015): Kitchen_Hob_Closeup.png
+  - Elevations & Closeups (1920x1080 @ 112 samples, threshold=0.022): Kitchen_Front_Elevation.png, Kitchen_Left_Elevation.png, Kitchen_Right_Elevation.png, Kitchen_Washer_Sink_Closeup.png, Kitchen_Fridge_Produce_Closeup.png
+  - Composite Showcase (2560x1440): Kitchen_Appliance_Details.png

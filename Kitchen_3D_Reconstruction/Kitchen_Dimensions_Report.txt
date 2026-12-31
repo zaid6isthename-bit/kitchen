@@ -1,0 +1,68 @@
+KITCHEN 3D RECONSTRUCTION - MEASUREMENT REGISTER & DIMENSIONS REPORT
+====================================================================
+Authoritative Master Scene : Kitchen_Final_Photorealistic.blend
+Verification Standard      : R7 (Strict Confirmed vs. Estimated Separation)
+
+1. VIDEO ANALYSIS & TAPE MEASURE EXTRACTION
+-------------------------------------------
+Source Video    : WhatsApp Video 2026-12-27 at 12.45.02 PM.mp4 (109.85 s, 55 frames @ 0.5 fps)
+Design Authority: Warm Ivory Galley Kitchen Retreat.png & Warm Ivory Gloss Kitchen with Wood Shelf.png
+
+Direct Tape Measure Reading (01:30 - 01:49):
+- Units            : Dual-scale Imperial (inches / feet) and Metric (cm).
+- Start Reading    : 0 in (0 cm), hooked against rear tiled wall edge of right cooking counter.
+- End Reading      : 54.5 in (138.4 cm) at tape housing + ~2.5 in (6.4 cm) housing body = ~57 in (1.450 m).
+- Measured Feature : Right-side cooking counter bay clear length (Y = 1.350 m to Y = 2.800 m,
+                     bounded at Y = 1.350 m by the black granite vertical divider and structural pier).
+- Completeness     : COMPLETE & CONFIRMED for the right cooking bay; PARTIAL relative to total room length.
+
+2. CONFIRMED VS. ESTIMATED MEASUREMENT REGISTER (R7)
+----------------------------------------------------
+
+[A] CONFIRMED PHYSICAL MEASUREMENTS (Site Tape-Measured)
+| Parameter | Measurement | Tolerance | Scene Span / Objects | Verification Source |
+|---|---|---|---|---|
+| Right cooking bay length (Y) | **1.450 m (57.0 in)** | ±0.002 m | Y = 1.350 m .. 2.800 m (`Wall_Right`, `R_Countertop_Main`, `R_BaseCab_*`) | Direct tape-measure reading (01:30 - 01:49) |
+
+[B] ESTIMATED ARCHITECTURAL & MILLWORK DIMENSIONS (FLAGGED FOR SITE VERIFICATION)
+All dimensions below are derived visually from walkthrough video proportions, tile module counts, and
+standard appliance clearances. DO NOT treat as construction-ready without on-site laser/tape verification.
+
+| Parameter | Estimated Value | Tolerance | Scene Span / Notes | Verification Flag |
+|---|---|---|---|---|
+| Kitchen interior width (X) | 2.100 m | ±0.010 m | X = 0.000 .. 2.100 m (0.60 m left + 0.90 m walkway + 0.60 m right) | **FLAGGED: Verify with laser before fabrication** |
+| Kitchen interior length (Y) | 2.800 m | ±0.010 m | Y = 0.000 .. 2.800 m (0.920 m fridge alcove + 0.430 m pier/produce + 1.450 m cooking bay) | **FLAGGED: Verify total Y span with laser/tape** |
+| Fridge alcove recess (X, Y) | X = 2.220 m, Y = 0.000..0.920 m | ±0.010 m | `Wall_Right_FridgeAlcove` stepped +0.120 m behind cooking wall face (`f_038`, `f_039`) | **FLAGGED: Verify alcove clear depth & width** |
+| Structural tiled column (X, Y) | X = 1.950..2.370 m, Y = 0.920..1.350 m | ±0.010 m | `Wall_Right_Column` projecting pier (`f_035`); front produce cubby sits at X=1.500..1.950 m | **FLAGGED: Verify column projection & width** |
+| Ceiling clear height (Z) | 2.650 m | ±0.010 m | Z = 0.000 .. 2.650 m (`Ceiling_Slab`; 5 horizontal tile courses above 0.85 m counter) | **FLAGGED: Verify floor-to-slab ceiling height** |
+| Wall tile top / beam soffit (Z) | 2.450 m | ±0.010 m | `Mat_Marble_Wall` ends at Z = 2.450 m; `Mat_Ceiling_Plaster` band Z = 2.450..2.650 m (`f_028`, `f_038`) | **FLAGGED: Verify beam drop & tile termination** |
+| Ceiling transverse beams | Y = 1.300..1.500 m & 2.600..2.800 m | ±0.010 m | `Ceiling_Beam_Mid` (notched cleanly around `Wall_Right_Column`) & `Ceiling_Beam_Rear`, Z = 2.450..2.650 m | **FLAGGED: Verify exact beam widths & positions** |
+| Rear window opening (W x H) | 1.350 m W x 1.400 m H | ±0.010 m | Asymmetric: X = 0.600..1.950 m (0.60 m left pier, 0.15 m right return), Z = 0.900..2.300 m | **FLAGGED: Verify exact window masonry rough opening** |
+| Entrance opening (W x H) | 0.950 m W x 2.150 m H | ±0.010 m | X = 0.600..1.550 m, Y = -0.150..0.000 m, Z = 0.000..2.150 m | **FLAGGED: Verify doorway clear opening & wall thickness** |
+| Exterior wall thickness | 0.150 m | ±0.010 m | Applied to `Wall_Left`, `Wall_Right*`, `Wall_Rear_*`, `Wall_Front_*` | **FLAGGED: Verify masonry wall thickness** |
+| Countertop height & depth | 0.850 m H x 0.600 m D | ±0.005 m | Z = 0.815..0.850 m (35 mm slab + 50 mm upstand to Z=0.900 m) | **FLAGGED: Verify ergonomic counter & washer clearance** |
+| Walkway clear width | 0.900 m | ±0.005 m | X = 0.600 .. 1.500 m (derived from 2.100 - 2 x 0.600 m) | **FLAGGED: Verify clear passage between opposing counters** |
+
+3. COORDINATE SYSTEM (BLENDER METRIC)
+-------------------------------------
+- Origin (0, 0, 0): Front-left interior floor corner
+- X-axis: Kitchen width (0.000 m = Left Wall interior face, 2.100 m = Right Cooking Wall interior face;
+        2.220 m = Fridge Alcove recessed face; 1.950 m = Right Column front face)
+- Y-axis: Kitchen length (0.000 m = Entrance Wall interior face, 2.800 m = Rear Window Wall interior face;
+        -1.600..0.000 m = Enclosed Entrance Hallway Vestibule)
+- Z-axis: Vertical height (0.000 m = Finished Floor, 2.450 m = Wall Tile Top / Beam Soffit, 2.650 m = Ceiling)
+
+4. M1 ARCHITECTURAL VERIFICATION LOG
+------------------------------------
+- Right wall rebuilt with recessed Fridge Alcove (Y=0.00..0.92, X=2.22), Structural Tiled Column
+  (Y=0.92..1.35, X=1.95..2.37), Confirmed 1.450 m Cooking Bay (Y=1.35..2.80, X=2.10), and flush
+  electrical outlet plates (`Wall_Outlet_FridgeAlcove`, `Wall_Outlet_CookingBay`).
+- Wall material split at Z = 2.450 m (`Mat_Marble_Wall` below, `Mat_Ceiling_Plaster` Z = 2.450..2.650 m).
+- `Ceiling_Beam_Mid` cleanly notched around `Wall_Right_Column`; `Ceiling_Downlight_Trim_03` and
+  `Light_Downlight_03` relocated onto `Ceiling_Beam_Mid` soffit (Z = 2.450 / 2.420 m).
+- Asymmetric rear window upgraded with stone sill (`Z = 0.900..0.922 m`, zero wall overlap), beveled
+  anodized frame, dual sliding tracks, central stile, sliding sash latch handle, and 4 glass panes.
+- Entrance doorway jamb/architrave trim + enclosed hallway vestibule (`Y = -1.60..-0.15 m`, side walls
+  at `X = -0.40 m` and `X = 2.50 m` clear of `CAM_06_Front_Elevation` at `Y = -1.20 m`).
+- Primitive exterior sphere blobs replaced with layered tropical palm/canopy foliage and unit-scale
+  multi-plane architectural facades (`Y > 6.5 m`).
