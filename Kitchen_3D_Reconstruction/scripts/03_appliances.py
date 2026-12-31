@@ -1708,28 +1708,29 @@ def build_lg_washer(mats: dict[str, bpy.types.Material]) -> None:
 def build_dishwasher(mats: dict[str, bpy.types.Material]) -> None:
     """
     Build Integrated Brushed Stainless Dishwasher seated at Z=0.000 in left bay
-    (X=0.015..0.584, Y=1.108..1.692, Z=0.000..0.812) with ZERO overlap between
-    FrontDoor, HandleRecess, ControlPanel, and LEDDisplay.
+    (X=0.015..0.584, Y=1.558..2.142, Z=0.000..0.812) next to the under-sink cabinet,
+    with ZERO overlap between FrontDoor, HandleRecess, ControlPanel, and LEDDisplay.
     """
-    _make_box("Dishwasher_Toekick", 0.025, 0.525, 1.110, 1.690, 0.000, 0.089, mats["black_metal"], bevel_width=0.001)
-    _make_box("Dishwasher_Body", 0.015, 0.558, 1.108, 1.692, 0.090, 0.812, mats["steel"], bevel_width=0.002)
+    dw_dy = 0.450
+    _make_box("Dishwasher_Toekick", 0.025, 0.525, 1.110 + dw_dy, 1.690 + dw_dy, 0.000, 0.089, mats["black_metal"], bevel_width=0.001)
+    _make_box("Dishwasher_Body", 0.015, 0.558, 1.108 + dw_dy, 1.692 + dw_dy, 0.090, 0.812, mats["steel"], bevel_width=0.002)
 
     # Lower brushed stainless front door (Z=0.092..0.706)
-    _make_box("Dishwasher_FrontDoor", 0.560, 0.584, 1.110, 1.690, 0.092, 0.706, mats["steel"], bevel_width=0.0025, bevel_segments=2)
+    _make_box("Dishwasher_FrontDoor", 0.560, 0.584, 1.110 + dw_dy, 1.690 + dw_dy, 0.092, 0.706, mats["steel"], bevel_width=0.0025, bevel_segments=2)
 
     # Recessed top pocket handle cleanly BETWEEN FrontDoor (0.706) and ControlPanel (0.738)
-    _make_box("Dishwasher_HandleRecess", 0.560, 0.580, 1.240, 1.560, 0.708, 0.736, mats["black_metal"], bevel_width=0.001)
-    _make_box("Dishwasher_HandleTrimL", 0.560, 0.584, 1.110, 1.238, 0.708, 0.736, mats["steel"], bevel_width=0.0015)
-    _make_box("Dishwasher_HandleTrimR", 0.560, 0.584, 1.562, 1.690, 0.708, 0.736, mats["steel"], bevel_width=0.0015)
+    _make_box("Dishwasher_HandleRecess", 0.560, 0.580, 1.240 + dw_dy, 1.560 + dw_dy, 0.708, 0.736, mats["black_metal"], bevel_width=0.001)
+    _make_box("Dishwasher_HandleTrimL", 0.560, 0.584, 1.110 + dw_dy, 1.238 + dw_dy, 0.708, 0.736, mats["steel"], bevel_width=0.0015)
+    _make_box("Dishwasher_HandleTrimR", 0.560, 0.584, 1.562 + dw_dy, 1.690 + dw_dy, 0.708, 0.736, mats["steel"], bevel_width=0.0015)
 
     # Upper brushed stainless control panel (Z=0.738..0.810)
-    _make_box("Dishwasher_ControlPanel", 0.560, 0.584, 1.110, 1.690, 0.738, 0.810, mats["steel"], bevel_width=0.002, bevel_segments=2)
+    _make_box("Dishwasher_ControlPanel", 0.560, 0.584, 1.110 + dw_dy, 1.690 + dw_dy, 0.738, 0.810, mats["steel"], bevel_width=0.002, bevel_segments=2)
 
     # Slim black glass LED display window flush proud on ControlPanel (+X face)
     _make_planar_uv_plate(
         "Dishwasher_LEDDisplay",
         width_u=0.140, height_v=0.024, thickness=0.002,
-        center=(0.5855, 1.400, 0.774),
+        center=(0.5855, 1.400 + dw_dy, 0.774),
         facing="+X", mat=mats["dw_ui"],
     )
 

@@ -811,16 +811,47 @@ def build_left_cabinetry_and_shelf(
     mat_wood: bpy.types.Material,
 ) -> None:
     """
-    Build left base cabinets (preserving Washer Y=0.00..0.60 and Dishwasher Y=1.10..1.70 bays),
-    open walnut wood shelf (Z=1.420..1.680), and upper cabinets (Z=1.680..2.450, clear of beams).
+    Build left base cabinets:
+      - LG_Washer bay: Y=0.000..0.600
+      - L_BottlePullout_*: Y=0.600..0.800 (200 mm slim pull-out on right of washing machine)
+      - L_BaseCab1_*: Y=0.800..1.550 (drawer + 2-door cabinet)
+      - Dishwasher bay: Y=1.550..2.150 (moved to cabinet bay next to sink)
+      - L_SinkCab_*: Y=2.150..2.800 (under-sink bay)
+    plus open walnut wood shelf (Z=1.420..1.680) and upper cabinets (Z=1.680..2.450).
     """
     col = scene_utils.COL_LEFT_CABINETRY
 
-    # 1. L_BaseCab1_* (Y=0.600..1.100 between LG_Washer and Dishwasher)
+    # 1a. L_BottlePullout_* (Y=0.600..0.798, 200 mm slim pull-out on right of LG_Washer)
+    build_box(
+        "L_BottlePullout_Toekick",
+        0.000, 0.520,
+        0.600, 0.798,
+        0.000, 0.080,
+        col, mat_ivory,
+        bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
+    )
+    build_box(
+        "L_BottlePullout_Carcass",
+        0.000, 0.560,
+        0.600, 0.798,
+        0.080, 0.815,
+        col, mat_ivory,
+        bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
+    )
+    build_box(
+        "L_BottlePullout_Front",
+        0.560, 0.580,
+        0.603, 0.796,
+        0.083, 0.812,
+        col, mat_ivory,
+        bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
+    )
+
+    # 1b. L_BaseCab1_* (Y=0.800..1.550 between L_BottlePullout and Dishwasher)
     build_box(
         "L_BaseCab1_Toekick",
         0.000, 0.520,
-        0.600, 1.100,
+        0.800, 1.550,
         0.000, 0.080,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -828,7 +859,7 @@ def build_left_cabinetry_and_shelf(
     build_box(
         "L_BaseCab1_Carcass",
         0.000, 0.560,
-        0.600, 1.100,
+        0.800, 1.550,
         0.080, 0.815,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -836,7 +867,15 @@ def build_left_cabinetry_and_shelf(
     build_box(
         "L_BaseCab1_DoorFront",
         0.560, 0.580,
-        0.603, 1.097,
+        0.803, 1.173,
+        0.083, 0.647,
+        col, mat_ivory,
+        bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
+    )
+    build_box(
+        "L_BaseCab1_DoorFront_02",
+        0.560, 0.580,
+        1.177, 1.547,
         0.083, 0.647,
         col, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
@@ -844,26 +883,18 @@ def build_left_cabinetry_and_shelf(
     build_box(
         "L_BaseCab1_DrawerFront",
         0.560, 0.580,
-        0.603, 1.097,
+        0.803, 1.547,
         0.650, 0.812,
         col, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
     )
 
-    # 2. L_SinkCab_* (Y=1.700..2.800: mid bay Y=1.700..2.150 + rear under-sink bay Y=2.150..2.800)
+    # 2. L_SinkCab_* (Y=2.150..2.800: rear under-sink bay; Dishwasher sits at Y=1.550..2.150)
     build_box(
         "L_SinkCab_Toekick",
         0.000, 0.520,
-        1.700, 2.800,
+        2.150, 2.800,
         0.000, 0.080,
-        col, mat_ivory,
-        bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
-    )
-    build_box(
-        "L_SinkCab_Carcass_Rear",
-        0.000, 0.560,
-        1.700, 2.150,
-        0.080, 0.815,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
@@ -874,14 +905,6 @@ def build_left_cabinetry_and_shelf(
         0.080, 0.610,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
-    )
-    build_box(
-        "L_SinkCab_Door_01",
-        0.560, 0.580,
-        1.703, 2.147,
-        0.083, 0.812,
-        col, mat_ivory,
-        bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
         "L_SinkCab_Door_02",
