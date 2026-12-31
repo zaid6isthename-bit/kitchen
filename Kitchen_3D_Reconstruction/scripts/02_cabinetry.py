@@ -471,12 +471,12 @@ def build_right_cooking_bay_and_produce(
     col_cab = scene_utils.COL_RIGHT_CABINETRY
     col_ct = scene_utils.COL_COUNTERTOPS
 
-    # 1. R_Countertop_Main: EXACTLY 1.450 m (Y=1.350..2.800), X=1.485..2.100, Z=0.815..0.850
-    #    With clean drop-in hob cutout opening X=1.545..2.015, Y=2.040..2.760
+    # 1. R_Countertop_Main: ONE seamless continuous 1.880 m granite slab (Y=0.920..2.800, X=1.485..2.100, Z=0.815..0.850)
+    #    No joint at Y=1.350; clean drop-in hob cutout opening X=1.545..2.015, Y=2.040..2.760
     build_countertop_with_cutout(
         "R_Countertop_Main",
         x0=1.485, x1=2.100,
-        y0=1.350, y1=2.800,
+        y0=0.920, y1=2.800,
         z0=0.815, z1=0.850,
         cx0=1.545, cx1=2.015,
         cy0=2.040, cy1=2.760,
@@ -489,34 +489,14 @@ def build_right_cooking_bay_and_produce(
         texel_scale=0.6,
     )
 
-    # R_Countertop_Upstand: X=2.082..2.100, Y=1.350..2.800, Z=0.850..0.900
+    # R_Countertop_Upstand: continuous X=2.082..2.100, Y=0.920..2.800, Z=0.850..0.900
     build_box(
         "R_Countertop_Upstand",
         2.082, 2.100,
-        1.350, 2.800,
+        0.920, 2.800,
         0.850, 0.900,
         col_ct, mat_stone,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.6,
-    )
-
-    # R_Countertop_Divider: Flush black granite vertical divider (X=1.495..1.950, Y=1.325..1.350, Z=0.000..0.850)
-    build_box(
-        "R_Countertop_Divider",
-        1.495, 1.950,
-        1.325, 1.350,
-        0.000, 0.850,
-        col_ct, mat_stone,
-        bevel_width=0.002, bevel_segments=2, texel_scale=0.6,
-    )
-
-    # R_Produce_Countertop: Flush granite cap over 2-tier produce cubby (Y=0.920..1.325)
-    build_box(
-        "R_Produce_Countertop",
-        1.485, 1.950,
-        0.920, 1.325,
-        0.815, 0.850,
-        col_ct, mat_stone,
-        bevel_width=0.003, bevel_segments=2, texel_scale=0.6,
     )
 
     # 2. R_BaseCab_Hob_* (3-Drawer Hob Unit: Y=1.900..2.800, 0.900 m wide)
@@ -593,19 +573,18 @@ def build_right_cooking_bay_and_produce(
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
     )
 
-    # 4. R_Produce_* (2-Tier Produce Open Cubby: Y=0.920..1.325, X=1.500..1.950)
-    #    All panels strictly non-overlapping and clear of Wall_Right_Column (X>=1.950)
+    # 4. R_Produce_* (2-Tier Produce Open Cubby: Y=0.920..1.350, X=1.500..2.100, flush with Wall_Right)
     build_box(
         "R_Produce_Toekick",
-        1.550, 1.950,
-        0.920, 1.325,
+        1.550, 2.100,
+        0.920, 1.350,
         0.000, 0.100,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
         "R_Produce_LeftPanel",
-        1.500, 1.950,
+        1.500, 2.100,
         0.920, 0.940,
         0.100, 0.815,
         col_cab, mat_ivory,
@@ -613,32 +592,32 @@ def build_right_cooking_bay_and_produce(
     )
     build_box(
         "R_Produce_RightPanel",
-        1.500, 1.950,
-        1.305, 1.325,
+        1.500, 2.100,
+        1.330, 1.350,
         0.100, 0.815,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
         "R_Produce_BackPanel",
-        1.930, 1.950,
-        0.940, 1.305,
+        2.080, 2.100,
+        0.940, 1.330,
         0.100, 0.815,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
         "R_Produce_BottomShelf",
-        1.500, 1.930,
-        0.940, 1.305,
+        1.500, 2.080,
+        0.940, 1.330,
         0.100, 0.120,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
         "R_Produce_MidShelf",
-        1.500, 1.930,
-        0.940, 1.305,
+        1.500, 2.080,
+        0.940, 1.330,
         0.455, 0.475,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -685,19 +664,11 @@ def build_right_upper_cabinetry(
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
     )
 
-    # 2. R_UpperCab_Front_* (L-notched around Wall_Right_Column X=1.950..2.370, Y=0.920..1.350)
-    #    Z=1.680..2.450 stops cleanly under Ceiling_Beam_Mid (Z=2.450..2.650)
-    pts_front_carcass = [
-        (1.760, 0.920),
-        (1.950, 0.920),
-        (1.950, 1.350),
-        (2.100, 1.350),
-        (2.100, 1.498),
-        (1.760, 1.498),
-    ]
-    build_prism_from_xy(
+    # 2. R_UpperCab_Front_* (Y=0.920..1.498, Z=1.680..2.450, flush against Wall_Right X=2.100)
+    build_box(
         "R_UpperCab_Front_Carcass",
-        pts_front_carcass,
+        1.760, 2.100,
+        0.920, 1.498,
         1.680, 2.450,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -1213,14 +1184,14 @@ def verify_m2_hygiene() -> None:
                     raise RuntimeError(f"Negative signed volume on '{obj.name}': {vol}")
                 checked += 1
 
-    # Programmatically confirm 1.450 m right cooking bay dimensions
+    # Programmatically confirm seamless 1.880 m right countertop & 1.450 m right base cab dimensions
     bpy.context.view_layer.update()
     r_ct = bpy.data.objects.get("R_Countertop_Main")
     _, _, r_ct_dims, _ = scene_utils.world_bbox(r_ct)
     r_ct_min, r_ct_max, _, _ = scene_utils.world_bbox(r_ct)
-    if abs(r_ct_dims.y - 1.450) > 0.002 or abs(r_ct_min.y - 1.350) > 0.002 or abs(r_ct_max.y - 2.800) > 0.002:
+    if abs(r_ct_dims.y - 1.880) > 0.002 or abs(r_ct_min.y - 0.920) > 0.002 or abs(r_ct_max.y - 2.800) > 0.002:
         raise RuntimeError(
-            f"R_Countertop_Main Y-bounds [{r_ct_min.y:.4f}, {r_ct_max.y:.4f}] len={r_ct_dims.y:.4f} != 1.450 m"
+            f"R_Countertop_Main Y-bounds [{r_ct_min.y:.4f}, {r_ct_max.y:.4f}] len={r_ct_dims.y:.4f} != 1.880 m"
         )
 
     r_base_objs = [

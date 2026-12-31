@@ -53,7 +53,7 @@ WALL_T = scene_utils.WALL_THICKNESS     # 0.150 m
 
 ALCOVE_X = scene_utils.FRIDGE_ALCOVE_X  # 2.220 m
 ALCOVE_OUTER_X = ALCOVE_X + WALL_T      # 2.370 m
-COL_X0 = 1.950                          # Structural tiled pier front face
+COL_X0 = ROOM_W                         # Flush with Wall_Right (2.100 m, no protruding pier)
 COL_Y0 = scene_utils.PRODUCE_BAY_Y0     # 0.920 m
 COL_Y1 = scene_utils.PRODUCE_BAY_Y1     # 1.350 m
 

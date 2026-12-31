@@ -248,7 +248,7 @@ def check_2_dimensions_r7(depsgraph):
         if obj.type == "MESH" and obj_in_exportable_collection(obj):
             aabbs[obj.name] = get_eval_aabb(obj, depsgraph)
 
-    # 1) R_Countertop_Main == 1.450 m ± 0.002 m (Y=1.350..2.800)
+    # 1) R_Countertop_Main == 1.880 m ± 0.002 m (Y=0.920..2.800, seamless one-piece right platform)
     r_ct = aabbs.get("R_Countertop_Main")
     r_ct_info = None
     if r_ct is None:
@@ -261,15 +261,15 @@ def check_2_dimensions_r7(depsgraph):
             "y_max": round(y_max, 4),
             "y_len": round(y_len, 4),
         }
-        if abs(y_len - 1.450) > EPS_DIM:
+        if abs(y_len - 1.880) > EPS_DIM:
             errors.append(
                 f"CONFIRMED VIOLATION: R_Countertop_Main Y-length is {y_len:.4f} m "
-                f"(Y={y_min:.4f}..{y_max:.4f}), expected 1.450 m ± {EPS_DIM:.3f} m."
+                f"(Y={y_min:.4f}..{y_max:.4f}), expected 1.880 m ± {EPS_DIM:.3f} m."
             )
-        if abs(y_min - 1.350) > EPS_DIM or abs(y_max - 2.800) > EPS_DIM:
+        if abs(y_min - 0.920) > EPS_DIM or abs(y_max - 2.800) > EPS_DIM:
             errors.append(
                 f"CONFIRMED VIOLATION: R_Countertop_Main Y-span is [{y_min:.4f}, {y_max:.4f}], "
-                f"expected [1.350, 2.800] ± {EPS_DIM:.3f} m."
+                f"expected [0.920, 2.800] ± {EPS_DIM:.3f} m."
             )
 
     # 2) Combined R_BaseCab (3-Drawer Hob + Rear Cab) Y-span == 1.450 m ± 0.002 m
