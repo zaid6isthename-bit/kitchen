@@ -218,6 +218,29 @@ def generate_appliance_textures() -> dict[str, bpy.types.Image]:
         _draw_rect(fridge_ui, 42, iy + 24, 86, iy + 28, (0.35, 0.45, 0.55, 1.0))
     imgs["lg_fridge_led_ui"] = _save_rgba_png("lg_fridge_led_ui", fridge_ui)
 
+    # 4b. LG Fridge White Glitter Glass (512x512 subtle crystalline white sparkle + roughness)
+    rng = np.random.default_rng(42)
+    glitter_col = np.ones((512, 512, 4), dtype=np.float32)
+    glitter_col[:, :, 0] = 0.935
+    glitter_col[:, :, 1] = 0.940
+    glitter_col[:, :, 2] = 0.950
+    glitter_col[:, :, 3] = 1.0
+    # Subtle fine vertical/crystalline white-glass weave + micro-glitter flecks
+    noise_base = rng.normal(0.0, 0.008, (512, 512)).astype(np.float32)
+    sparkle_mask = rng.random((512, 512)) > 0.985
+    for c in range(3):
+        glitter_col[:, :, c] = np.clip(glitter_col[:, :, c] + noise_base, 0.88, 1.0)
+        glitter_col[sparkle_mask, c] = 1.0
+    imgs["lg_fridge_white_glitter_col"] = _save_rgba_png("lg_fridge_white_glitter_col", glitter_col)
+
+    glitter_rough = np.full((512, 512, 4), 0.075, dtype=np.float32)
+    glitter_rough[:, :, 3] = 1.0
+    rough_var = np.clip(0.075 + rng.normal(0.0, 0.015, (512, 512)).astype(np.float32), 0.03, 0.14)
+    rough_var[sparkle_mask] = 0.015
+    for c in range(3):
+        glitter_rough[:, :, c] = rough_var
+    imgs["lg_fridge_white_glitter_rough"] = _save_rgba_png("lg_fridge_white_glitter_rough", glitter_rough)
+
     # 5. LG Washer Black Glass LED Panel UI (512x256)
     washer_ui = np.zeros((256, 512, 4), dtype=np.float32)
     washer_ui[:, :] = (0.002, 0.002, 0.003, 1.0)
@@ -363,15 +386,40 @@ def _get_or_create_appliance_materials(textures: dict[str, bpy.types.Image]) -> 
         roughness=0.22,
     )
 
-    # Dark brushed titanium/graphite stainless for LG Fridge 4-door panels
-    mats["fridge_steel"] = scene_utils.create_principled_material(
-        "Mat_LG_Fridge_Graphite",
-        base_color=(0.48, 0.49, 0.52, 1.0),
-        metallic=0.86,
-        roughness=0.22,
-        coat_weight=0.15,
-        coat_roughness=0.10,
-    )
+    # White glitter glass front for LG 4-door French door refrigerator (matching reference, glTF-ready)
+    mat_fridge = bpy.data.materials.get("Mat_LG_Fridge_WhiteGlitterGlass")
+    if mat_fridge is None:
+        mat_fridge = bpy.data.materials.new("Mat_LG_Fridge_WhiteGlitterGlass")
+    mat_fridge.use_nodes = True
+    f_nt = mat_fridge.node_tree
+    f_nt.nodes.clear()
+    f_out = f_nt.nodes.new("ShaderNodeOutputMaterial")
+    f_bsdf = f_nt.nodes.new("ShaderNodeBsdfPrincipled")
+    f_bsdf.inputs["Metallic"].default_value = 0.04
+    f_bsdf.inputs["IOR"].default_value = 1.52
+    f_bsdf.inputs["Specular IOR Level"].default_value = 0.65
+    f_bsdf.inputs["Coat Weight"].default_value = 1.0
+    f_bsdf.inputs["Coat Roughness"].default_value = 0.02
+    f_bsdf.inputs["Coat IOR"].default_value = 1.52
+
+    f_texcoord = f_nt.nodes.new("ShaderNodeTexCoord")
+    f_mapping = f_nt.nodes.new("ShaderNodeMapping")
+    f_mapping.inputs["Scale"].default_value = (4.0, 4.0, 4.0)
+    f_nt.links.new(f_texcoord.outputs["UV"], f_mapping.inputs["Vector"])
+
+    f_img_col = f_nt.nodes.new("ShaderNodeTexImage")
+    f_img_col.image = textures["lg_fridge_white_glitter_col"]
+    f_nt.links.new(f_mapping.outputs["Vector"], f_img_col.inputs["Vector"])
+    f_nt.links.new(f_img_col.outputs["Color"], f_bsdf.inputs["Base Color"])
+
+    f_img_rough = f_nt.nodes.new("ShaderNodeTexImage")
+    f_img_rough.image = textures["lg_fridge_white_glitter_rough"]
+    f_nt.links.new(f_mapping.outputs["Vector"], f_img_rough.inputs["Vector"])
+    f_nt.links.new(f_img_rough.outputs["Color"], f_bsdf.inputs["Roughness"])
+
+    f_nt.links.new(f_bsdf.outputs["BSDF"], f_out.inputs["Surface"])
+
+    mats["fridge_steel"] = mat_fridge
 
     # Tinted convex glass for LG Washer porthole
     mats["washer_glass"] = scene_utils.create_principled_material(
@@ -1391,8 +1439,9 @@ def build_faber_chimney_hood(mats: dict[str, bpy.types.Material]) -> None:
 
 def build_lg_refrigerator(mats: dict[str, bpy.types.Material]) -> None:
     """
-    Build LG 4-Door Stainless/Graphite Refrigerator seated at Z=0.000 inside the
-    recessed alcove (X=1.425..2.195, Y=0.015..0.905, Z=0.000..1.805).
+    Build LG 4-Door White Glitter Glass Refrigerator seated at Z=0.000 inside the
+    recessed alcove (X=1.425..2.195, Y=0.015..0.905, Z=0.000..1.805),
+    matching the uploaded white glass-front LG reference.
     """
     # Base plinth & leveling pad (0 mm floor contact)
     _make_box(
@@ -1402,40 +1451,34 @@ def build_lg_refrigerator(mats: dict[str, bpy.types.Material]) -> None:
         0.000, 0.032,
         mats["black_metal"], bevel_width=0.001, bevel_segments=1,
     )
-    # Main insulated body carcass
+    # Main insulated body carcass (clean white side/body finish)
     _make_box(
         "LG_Fridge_Carcass",
         1.470, 2.195,
         0.015, 0.905,
         0.032, 1.805,
-        mats["fridge_steel"], bevel_width=0.003, bevel_segments=2,
+        mats["white"], bevel_width=0.003, bevel_segments=2,
     )
 
-    # 4 Beveled door panels (2 mm clear of carcass front X=1.470, 8 mm center reveal, 10 mm horizontal pocket handle reveal)
-    _make_box("LG_Fridge_Door_UpperL", 1.425, 1.468, 0.016, 0.456, 0.635, 1.802, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
-    _make_box("LG_Fridge_Door_UpperR", 1.425, 1.468, 0.464, 0.904, 0.635, 1.802, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
-    _make_box("LG_Fridge_Door_LowerL", 1.425, 1.468, 0.016, 0.456, 0.036, 0.625, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
-    _make_box("LG_Fridge_Door_LowerR", 1.425, 1.468, 0.464, 0.904, 0.036, 0.625, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
+    # 4 Beveled white glitter glass door panels (2 mm clear of carcass front X=1.470,
+    # 8 mm center reveal, 14 mm horizontal pocket handle reveal)
+    _make_box("LG_Fridge_Door_UpperL", 1.425, 1.468, 0.016, 0.456, 0.638, 1.802, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
+    _make_box("LG_Fridge_Door_UpperR", 1.425, 1.468, 0.464, 0.904, 0.638, 1.802, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
+    _make_box("LG_Fridge_Door_LowerL", 1.425, 1.468, 0.016, 0.456, 0.036, 0.622, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
+    _make_box("LG_Fridge_Door_LowerR", 1.425, 1.468, 0.464, 0.904, 0.036, 0.622, mats["fridge_steel"], bevel_width=0.003, bevel_segments=2)
 
-    # Stainless horizontal & vertical pocket-handle trim strips (non-overlapping inside reveals)
-    _make_box("LG_Fridge_HandleTrim_H", 1.448, 1.466, 0.020, 0.900, 0.6265, 0.6335, mats["steel"], bevel_width=0.001, bevel_segments=1)
-    _make_box("LG_Fridge_HandleTrim_V", 1.448, 1.466, 0.4575, 0.4625, 0.640, 1.790, mats["steel"], bevel_width=0.0008, bevel_segments=1)
+    # Black horizontal & vertical recessed pocket-handle separation strips (matching reference, non-overlapping)
+    _make_box("LG_Fridge_HandleTrim_H", 1.434, 1.468, 0.018, 0.902, 0.6235, 0.6365, mats["black_metal"], bevel_width=0.001, bevel_segments=1)
+    _make_box("LG_Fridge_HandleTrim_V", 1.442, 1.468, 0.4575, 0.4625, 0.639, 1.796, mats["black_metal"], bevel_width=0.0008, bevel_segments=1)
+    _make_box("LG_Fridge_HandleTrim_V_Low", 1.442, 1.468, 0.4575, 0.4625, 0.040, 0.621, mats["black_metal"], bevel_width=0.0008, bevel_segments=1)
 
-    # Vertical black glass touch LED display panel on upper-right door (Y=0.464..0.904)
-    _make_planar_uv_plate(
-        "LG_Fridge_DigitalPanel",
-        width_u=0.062, height_v=0.310, thickness=0.003,
-        center=(1.423, 0.820, 1.320),
-        facing="-X", mat=mats["fridge_ui"],
-    )
-
-    # Converted MESH "LG" badge on upper-left door (-X facing)
+    # Subtle silver "LG" badge on upper-right door top corner (-X facing)
     _make_text_mesh(
         "LG_Fridge_Badge",
         "LG",
-        size=0.022,
-        extrude=0.002,
-        location=(1.423, 0.085, 1.705),
+        size=0.020,
+        extrude=0.0015,
+        location=(1.4235, 0.835, 1.745),
         rotation_mat=Matrix.Rotation(-math.pi * 0.5, 3, "Z") @ Matrix.Rotation(math.pi * 0.5, 3, "X"),
         mat=mats["steel"],
         with_faber_square=False,

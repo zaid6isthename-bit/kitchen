@@ -346,7 +346,7 @@ def build_floor_and_walls(
     mat_floor: bpy.types.Material,
     mat_marble_wall: bpy.types.Material,
     mat_plaster: bpy.types.Material,
-    mat_wood: bpy.types.Material,
+    mat_sill: bpy.types.Material,
     mat_plate: bpy.types.Material,
     mat_socket: bpy.types.Material,
 ) -> None:
@@ -479,41 +479,29 @@ def build_floor_and_walls(
         mat_plate=mat_plate,
         mat_socket=mat_socket,
     )
-    build_outlet_plate(
-        "Wall_Outlet_CookingBay",
-        wall_face_x=ROOM_W,
-        y_center=1.700,
-        z_center=1.150,
-        width_y=0.160,
-        height_z=0.082,
-        gang_count=3,
-        col_name=col,
-        mat_plate=mat_plate,
-        mat_socket=mat_socket,
-    )
 
-    # 7. Entrance Doorway Beveled Jamb & Architrave Trim
+    # 7. Entrance Doorway Beveled Jamb (Granite) & Architrave Trim
     jamb_t = 0.015
     build_box(
         "Hallway_DoorJamb_Left",
         ENT_X0, ENT_X0 + jamb_t,
         -WALL_T, 0.000,
         0.000, ENT_H - jamb_t,
-        col, mat_wood, bevel_width=0.0015, bevel_segments=2,
+        col, mat_sill, bevel_width=0.0015, bevel_segments=2,
     )
     build_box(
         "Hallway_DoorJamb_Right",
         ENT_X1 - jamb_t, ENT_X1,
         -WALL_T, 0.000,
         0.000, ENT_H - jamb_t,
-        col, mat_wood, bevel_width=0.0015, bevel_segments=2,
+        col, mat_sill, bevel_width=0.0015, bevel_segments=2,
     )
     build_box(
         "Hallway_DoorJamb_Head",
         ENT_X0, ENT_X1,
         -WALL_T, 0.000,
         ENT_H - jamb_t, ENT_H,
-        col, mat_wood, bevel_width=0.0015, bevel_segments=2,
+        col, mat_sill, bevel_width=0.0015, bevel_segments=2,
     )
 
     # Slim hallway-side architrave casing (Y=-0.164..-0.150)
@@ -603,7 +591,7 @@ def build_floor_and_walls(
         VESTIBULE_X0, VESTIBULE_X1,
         VESTIBULE_Y0, VESTIBULE_Y0 + 0.015,
         0.000, 0.090,
-        col, mat_wood, bevel_width=0.0015, bevel_segments=2,
+        col, mat_sill, bevel_width=0.0015, bevel_segments=2,
     )
 
 
@@ -1045,7 +1033,7 @@ def main() -> int:
         mat_floor=mat_floor,
         mat_marble_wall=mat_marble_wall,
         mat_plaster=mat_plaster,
-        mat_wood=mat_wood,
+        mat_sill=mat_sill,
         mat_plate=mat_plate,
         mat_socket=mat_socket,
     )

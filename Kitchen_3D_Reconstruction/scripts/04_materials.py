@@ -1133,7 +1133,6 @@ def verify_m4_hygiene() -> None:
         "Mat_Faber_Cap_Emblem",
         "Mat_Faber_Dial_Icons",
         "Mat_Faber_Hood_UI",
-        "Mat_LG_Fridge_UI",
         "Mat_LG_Washer_UI",
         "Mat_Dishwasher_UI",
         "wicker_basket_01",
