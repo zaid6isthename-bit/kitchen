@@ -720,18 +720,21 @@ def _make_text_mesh(
 # ---------------------------------------------------------------------------
 
 
+HOB_DY = 0.600
+
+
 def _build_faber_hob_deck(mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
     """
     Build the single-sheet brushed stainless-steel top deck (`GasHob_Deck`):
-      - Span: X=1.530..2.030 (0.500 m D), Y=1.425..2.175 (0.750 m W)
+      - Span: X=1.530..2.030 (0.500 m D), Y=2.025..2.775 (0.750 m W, 25 mm / ~1 in from rear wall)
       - Flat burner deck: X=1.618..2.030, Z=0.8507..0.8630
       - Beveled sloped front control apron: X=1.535..1.618 sloping from Z=0.8630 to 0.8555,
         with nose down to Z=0.8507
       - 4 genuine pressed circular stainless drip wells recessed into the deck:
-          1) Left large:   (1.805, 1.545), R_well=0.088
-          2) Center rear:  (1.915, 1.800), R_well=0.056
-          3) Center front: (1.695, 1.800), R_well=0.046
-          4) Right large:  (1.805, 2.055), R_well=0.088
+          1) Left large:   (1.805, 2.145), R_well=0.088
+          2) Center rear:  (1.915, 2.400), R_well=0.056
+          3) Center front: (1.695, 2.400), R_well=0.046
+          4) Right large:  (1.805, 2.655), R_well=0.088
     """
     bm = bmesh.new()
 
@@ -741,10 +744,10 @@ def _build_faber_hob_deck(mats: dict[str, bpy.types.Material]) -> bpy.types.Obje
     x_mid_center = 1.805
     x_max = 2.030
 
-    y_min = 1.425
-    y_b1 = 1.675
-    y_b2 = 1.925
-    y_max = 2.175
+    y_min = 1.425 + HOB_DY
+    y_b1 = 1.675 + HOB_DY
+    y_b2 = 1.925 + HOB_DY
+    y_max = 2.175 + HOB_DY
 
     z_bot = 0.8507
     z_nose = 0.8555
@@ -753,10 +756,10 @@ def _build_faber_hob_deck(mats: dict[str, bpy.types.Material]) -> bpy.types.Obje
     # 4 rectangular bay cells on the flat deck, each containing a circular pressed well
     cells = [
         # (cx, cy, r_outer, r_step, x0, x1, y0, y1, well_depth)
-        (1.805, 1.545, 0.088, 0.070, x_flat0, x_max, y_min, y_b1, 0.0040),
-        (1.915, 1.800, 0.056, 0.046, x_mid_center, x_max, y_b1, y_b2, 0.0035),
-        (1.695, 1.800, 0.046, 0.037, x_flat0, x_mid_center, y_b1, y_b2, 0.0035),
-        (1.805, 2.055, 0.088, 0.070, x_flat0, x_max, y_b2, y_max, 0.0040),
+        (1.805, 1.545 + HOB_DY, 0.088, 0.070, x_flat0, x_max, y_min, y_b1, 0.0040),
+        (1.915, 1.800 + HOB_DY, 0.056, 0.046, x_mid_center, x_max, y_b1, y_b2, 0.0035),
+        (1.695, 1.800 + HOB_DY, 0.046, 0.037, x_flat0, x_mid_center, y_b1, y_b2, 0.0035),
+        (1.805, 2.055 + HOB_DY, 0.088, 0.070, x_flat0, x_max, y_b2, y_max, 0.0040),
     ]
 
     n_seg = 32  # 8 segments per side of each cell rectangle
@@ -1175,12 +1178,12 @@ def _build_cast_iron_pan_support(
 
 def build_exact_faber_gas_hob(mats: dict[str, bpy.types.Material]) -> None:
     """Build the complete exact Faber 4-burner brushed stainless-steel gas hob (`GasHob_*`)."""
-    # 1. Louvered matte-black lower under-chassis inside R_Countertop_Main cutout (X=1.545..2.015, Y=1.440..2.160)
+    # 1. Louvered matte-black lower under-chassis inside R_Countertop_Main cutout (X=1.545..2.015, Y=2.040..2.760)
     #    >= 5 mm clear of countertop cutout edges on all sides!
     _make_box(
         "GasHob_Chassis",
         1.550, 2.010,
-        1.445, 2.155,
+        1.445 + HOB_DY, 2.155 + HOB_DY,
         0.818, 0.850,
         mats["matte_black_burner"],
         bevel_width=0.002, bevel_segments=2, texel_scale=1.0,
@@ -1188,7 +1191,7 @@ def build_exact_faber_gas_hob(mats: dict[str, bpy.types.Material]) -> None:
 
     # Thin black perimeter seal ring sitting flush on R_Countertop_Main Z=0.850 (Z=0.8501..0.8506)
     bm_seal = bmesh.new()
-    sx0, sx1, sy0, sy1 = 1.531, 2.029, 1.426, 2.174
+    sx0, sx1, sy0, sy1 = 1.531, 2.029, 1.426 + HOB_DY, 2.174 + HOB_DY
     sw = 0.006
     for bx0, bx1, by0, by1 in [
         (sx0, sx1, sy0, sy0 + sw),
@@ -1208,10 +1211,10 @@ def build_exact_faber_gas_hob(mats: dict[str, bpy.types.Material]) -> None:
 
     # 3. 3-Bay Burner Layout (4 burners total)
     burners_spec = [
-        (1, 1.805, 1.545, 0.8590, "triple"),  # Left bay large dual/triple-ring
-        (2, 1.915, 1.800, 0.8595, "medium"),  # Center bay rear medium
-        (3, 1.695, 1.800, 0.8595, "small"),   # Center bay front small
-        (4, 1.805, 2.055, 0.8590, "triple"),  # Right bay large dual/triple-ring
+        (1, 1.805, 1.545 + HOB_DY, 0.8590, "triple"),  # Left bay large dual/triple-ring
+        (2, 1.915, 1.800 + HOB_DY, 0.8595, "medium"),  # Center bay rear medium
+        (3, 1.695, 1.800 + HOB_DY, 0.8595, "small"),   # Center bay front small
+        (4, 1.805, 2.055 + HOB_DY, 0.8590, "triple"),  # Right bay large dual/triple-ring
     ]
     for b_idx, bx, by, bz, b_kind in burners_spec:
         _build_faber_hob_burner(b_idx, bx, by, bz, b_kind, mats)
@@ -1219,20 +1222,20 @@ def build_exact_faber_gas_hob(mats: dict[str, bpy.types.Material]) -> None:
     # 4. 3 Separate Cast-Iron Pan Supports (0.5 mm above deck, zero overlap)
     _build_cast_iron_pan_support(
         "GasHob_PanSupport_Left",
-        x0=1.622, x1=2.012, y0=1.442, y1=1.668,
-        burners=[(1.805, 1.545, 0.068)],
+        x0=1.622, x1=2.012, y0=1.442 + HOB_DY, y1=1.668 + HOB_DY,
+        burners=[(1.805, 1.545 + HOB_DY, 0.068)],
         has_center_divider=False, is_outer_bay="left", mats=mats,
     )
     _build_cast_iron_pan_support(
         "GasHob_PanSupport_Center",
-        x0=1.622, x1=2.012, y0=1.676, y1=1.924,
-        burners=[(1.915, 1.800, 0.044), (1.695, 1.800, 0.034)],
+        x0=1.622, x1=2.012, y0=1.676 + HOB_DY, y1=1.924 + HOB_DY,
+        burners=[(1.915, 1.800 + HOB_DY, 0.044), (1.695, 1.800 + HOB_DY, 0.034)],
         has_center_divider=True, is_outer_bay=None, mats=mats,
     )
     _build_cast_iron_pan_support(
         "GasHob_PanSupport_Right",
-        x0=1.622, x1=2.012, y0=1.932, y1=2.158,
-        burners=[(1.805, 2.055, 0.068)],
+        x0=1.622, x1=2.012, y0=1.932 + HOB_DY, y1=2.158 + HOB_DY,
+        burners=[(1.805, 2.055 + HOB_DY, 0.068)],
         has_center_divider=False, is_outer_bay="right", mats=mats,
     )
 
@@ -1241,7 +1244,7 @@ def build_exact_faber_gas_hob(mats: dict[str, bpy.types.Material]) -> None:
     slope_angle = -math.atan2(0.8630 - 0.8555, 1.618 - 1.538)  # negative Y rotation tilts +Z normal toward -X
     normal_vec = Vector((math.sin(slope_angle), 0.0, math.cos(slope_angle))).normalized()
 
-    knob_ys = [1.655, 1.752, 1.848, 1.945]
+    knob_ys = [y + HOB_DY for y in (1.655, 1.752, 1.848, 1.945)]
     kx = 1.576
     z_apron_at_kx = 0.8555 + (kx - 1.538) / (1.618 - 1.538) * (0.8630 - 0.8555)
     apron_pt = Vector((kx, 0.0, z_apron_at_kx))
@@ -1288,8 +1291,8 @@ def build_exact_faber_gas_hob(mats: dict[str, bpy.types.Material]) -> None:
         )
 
     # 6. Crisp "FABER" + square emblem converted MESH at front-right (-X, -Y) apron corner
-    #    Centered at X=1.576, Y=1.505, sitting +0.4 mm clear above sloped apron surface
-    logo_pos = apron_pt + Vector((0.0, 1.505, 0.0)) + normal_vec * 0.0004
+    #    Centered at X=1.576, Y=1.505 + HOB_DY, sitting +0.4 mm clear above sloped apron surface
+    logo_pos = apron_pt + Vector((0.0, 1.505 + HOB_DY, 0.0)) + normal_vec * 0.0004
     logo_rot = Matrix.Rotation(slope_angle, 3, "Y") @ Matrix.Rotation(-math.pi * 0.5, 3, "Z")
     _make_text_mesh(
         "GasHob_FaberLogo",
@@ -1310,17 +1313,17 @@ def build_exact_faber_gas_hob(mats: dict[str, bpy.types.Material]) -> None:
 
 def build_faber_chimney_hood(mats: dict[str, bpy.types.Material]) -> None:
     """
-    Build Faber Chimney Hood centered at Y=1.800 m directly over the 75 cm Faber hob:
-      - Canopy: Y=1.425..2.175 (0.750 m W), X=1.540..2.098, Z=1.500..1.620
+    Build Faber Chimney Hood centered at Y=2.400 m directly over the 75 cm Faber hob:
+      - Canopy: Y=2.025..2.775 (0.750 m W), X=1.540..2.098, Z=1.500..1.620
       - Smoked black glass front fascia + touch UI + converted MESH `Faber_Logo`
       - 3 stainless baffle filter cassettes (split into 6 crisp baffle slats) + 2 LED spot discs
-      - Vertical flue: X=1.842..2.098, Y=1.672..1.928, Z=1.6205..2.448 (clean in M2 U-notch)
+      - Vertical flue: X=1.842..2.098, Y=2.272..2.528, Z=1.6205..2.448 (clean in M2 U-notch)
     """
     # Canopy upper main shroud (recessed underside lip for baffle filters & spots)
     _make_box(
         "Faber_Chimney_Canopy",
         1.540, 2.098,
-        1.425, 2.175,
+        1.425 + HOB_DY, 2.175 + HOB_DY,
         1.502, 1.620,
         mats["black_metal"], bevel_width=0.003, bevel_segments=2,
     )
@@ -1328,7 +1331,7 @@ def build_faber_chimney_hood(mats: dict[str, bpy.types.Material]) -> None:
     _make_box(
         "Faber_Chimney_GlassFascia",
         1.531, 1.539,
-        1.428, 2.172,
+        1.428 + HOB_DY, 2.172 + HOB_DY,
         1.506, 1.616,
         mats["black_glass"], bevel_width=0.002, bevel_segments=2,
     )
@@ -1336,7 +1339,7 @@ def build_faber_chimney_hood(mats: dict[str, bpy.types.Material]) -> None:
     _make_planar_uv_plate(
         "Faber_Chimney_TouchUI",
         width_u=0.220, height_v=0.040, thickness=0.001,
-        center=(1.530, 1.800, 1.548),
+        center=(1.530, 1.800 + HOB_DY, 1.548),
         facing="-X", mat=mats["hood_ui"],
     )
     # Converted MESH "FABER" badge on front fascia (-X facing)
@@ -1345,14 +1348,14 @@ def build_faber_chimney_hood(mats: dict[str, bpy.types.Material]) -> None:
         "FABER",
         size=0.015,
         extrude=0.002,
-        location=(1.529, 1.800, 1.588),
+        location=(1.529, 1.800 + HOB_DY, 1.588),
         rotation_mat=Matrix.Rotation(-math.pi * 0.5, 3, "Z") @ Matrix.Rotation(math.pi * 0.5, 3, "X"),
         mat=mats["steel"],
         with_faber_square=True,
     )
 
     # 6 Stainless baffle filter slats underneath canopy (X=1.640..2.020, clear of front LED spots)
-    baffle_ys = [1.505, 1.615, 1.725, 1.875, 1.985, 2.095]
+    baffle_ys = [y + HOB_DY for y in (1.505, 1.615, 1.725, 1.875, 1.985, 2.095)]
     for b_idx, by in enumerate(baffle_ys):
         _make_box(
             f"Faber_FilterBaffle_{b_idx}",
@@ -1363,7 +1366,7 @@ def build_faber_chimney_hood(mats: dict[str, bpy.types.Material]) -> None:
         )
 
     # 2 Recessed warm 3000K LED spot discs along front underside strip (X=1.578, clear of baffle slats)
-    for s_idx, sy in enumerate((1.535, 2.065), start=1):
+    for s_idx, sy in enumerate((1.535 + HOB_DY, 2.065 + HOB_DY), start=1):
         _make_cylinder(
             f"Faber_Chimney_Spot_{s_idx}",
             center=(1.578, sy, 1.4995),
@@ -1371,11 +1374,11 @@ def build_faber_chimney_hood(mats: dict[str, bpy.types.Material]) -> None:
             mat=mats["led"], segments=24, bevel_width=0.0005,
         )
 
-    # Vertical chimney flue inside M2's U-notch (X=1.835..2.100, Y=1.665..1.955)
+    # Vertical chimney flue inside M2's U-notch (X=1.835..2.100, Y=2.265..2.555)
     _make_box(
         "Faber_Chimney_Flue",
         1.842, 2.098,
-        1.672, 1.928,
+        1.672 + HOB_DY, 1.928 + HOB_DY,
         1.6205, 2.448,
         mats["black_metal"], bevel_width=0.002, bevel_segments=2,
     )

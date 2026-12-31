@@ -482,7 +482,7 @@ def build_floor_and_walls(
     build_outlet_plate(
         "Wall_Outlet_CookingBay",
         wall_face_x=ROOM_W,
-        y_center=2.460,
+        y_center=1.700,
         z_center=1.150,
         width_y=0.160,
         height_z=0.082,

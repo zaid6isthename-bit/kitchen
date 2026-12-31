@@ -472,14 +472,14 @@ def build_right_cooking_bay_and_produce(
     col_ct = scene_utils.COL_COUNTERTOPS
 
     # 1. R_Countertop_Main: EXACTLY 1.450 m (Y=1.350..2.800), X=1.485..2.100, Z=0.815..0.850
-    #    With clean drop-in hob cutout opening X=1.545..2.015, Y=1.440..2.160
+    #    With clean drop-in hob cutout opening X=1.545..2.015, Y=2.040..2.760
     build_countertop_with_cutout(
         "R_Countertop_Main",
         x0=1.485, x1=2.100,
         y0=1.350, y1=2.800,
         z0=0.815, z1=0.850,
         cx0=1.545, cx1=2.015,
-        cy0=1.440, cy1=2.160,
+        cy0=2.040, cy1=2.760,
         col_name=col_ct,
         mat=mat_stone,
         corner_radius=0.005,
@@ -519,11 +519,11 @@ def build_right_cooking_bay_and_produce(
         bevel_width=0.003, bevel_segments=2, texel_scale=0.6,
     )
 
-    # 2. R_BaseCab_Hob_* (3-Drawer Hob Unit: Y=1.350..2.250, 0.900 m wide)
+    # 2. R_BaseCab_Hob_* (3-Drawer Hob Unit: Y=1.900..2.800, 0.900 m wide)
     build_box(
         "R_BaseCab_Hob_Toekick",
         1.560, 2.100,
-        1.350, 2.250,
+        1.900, 2.800,
         0.000, 0.100,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -533,12 +533,12 @@ def build_right_cooking_bay_and_produce(
     # Build as single watertight 3D mesh (bottom + 2 side panels + back + front/rear top rails)
     bm_hob = bmesh.new()
     hob_parts = [
-        (1.520, 2.100, 1.350, 2.250, 0.100, 0.118),  # bottom board
-        (1.520, 2.100, 1.350, 1.368, 0.118, 0.815),  # front gable
-        (1.520, 2.100, 2.232, 2.250, 0.118, 0.815),  # rear gable
-        (2.082, 2.100, 1.368, 2.232, 0.118, 0.815),  # back board
-        (1.520, 1.545, 1.368, 2.232, 0.790, 0.815),  # front top stretcher rail
-        (2.025, 2.082, 1.368, 2.232, 0.790, 0.815),  # rear top stretcher rail
+        (1.520, 2.100, 1.900, 2.800, 0.100, 0.118),  # bottom board
+        (1.520, 2.100, 1.900, 1.918, 0.118, 0.815),  # front gable
+        (1.520, 2.100, 2.782, 2.800, 0.118, 0.815),  # rear gable
+        (2.082, 2.100, 1.918, 2.782, 0.118, 0.815),  # back board
+        (1.520, 1.545, 1.918, 2.782, 0.790, 0.815),  # front top stretcher rail
+        (2.025, 2.082, 1.918, 2.782, 0.790, 0.815),  # rear top stretcher rail
     ]
     for px0, px1, py0, py1, pz0, pz1 in hob_parts:
         res = bmesh.ops.create_cube(bm_hob, size=1.0)
@@ -561,17 +561,17 @@ def build_right_cooking_bay_and_produce(
         build_box(
             dname,
             1.500, 1.520,
-            1.352, 2.248,
+            1.902, 2.798,
             dz0, dz1,
             col_cab, mat_ivory,
             bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
         )
 
-    # 3. R_BaseCab_Rear_* (Rear Base Cabinet: Y=2.250..2.800, 0.550 m wide)
+    # 3. R_BaseCab_Rear_* (Front-Bay Base Cabinet: Y=1.350..1.900, 0.550 m wide)
     build_box(
         "R_BaseCab_Rear_Toekick",
         1.560, 2.100,
-        2.250, 2.800,
+        1.350, 1.900,
         0.000, 0.100,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -579,7 +579,7 @@ def build_right_cooking_bay_and_produce(
     build_box(
         "R_BaseCab_Rear_Carcass",
         1.520, 2.100,
-        2.250, 2.800,
+        1.350, 1.900,
         0.100, 0.815,
         col_cab, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -587,7 +587,7 @@ def build_right_cooking_bay_and_produce(
     build_box(
         "R_BaseCab_Rear_Door",
         1.500, 1.520,
-        2.252, 2.798,
+        1.352, 1.898,
         0.102, 0.813,
         col_cab, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
@@ -711,51 +711,14 @@ def build_right_upper_cabinetry(
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
     )
 
-    # 3. R_UpperCab_Chimney_* (Y=1.500..2.185, Z=1.680..2.450)
-    #    U-notched around flue duct clearance zone X=1.835..2.100, Y=1.665..1.955
-    #    (clears both current 0.24x0.24 flue and M3's 0.26x0.26 flue at X=1.840..2.100, Y=1.670..1.930 by >= 5 mm)
-    pts_chim_carcass = [
-        (1.760, 1.500),
-        (2.100, 1.500),
-        (2.100, 1.665),
-        (1.835, 1.665),
-        (1.835, 1.955),
-        (2.100, 1.955),
-        (2.100, 2.185),
-        (1.760, 2.185),
-    ]
-    build_prism_from_xy(
-        "R_UpperCab_Chimney_Carcass",
-        pts_chim_carcass,
-        1.680, 2.450,
-        col, mat_ivory,
-        bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
-    )
-    build_box(
-        "R_UpperCab_Chimney_Door_01",
-        1.740, 1.760,
-        1.502, 1.841,
-        1.683, 2.447,
-        col, mat_ivory,
-        bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
-    )
-    build_box(
-        "R_UpperCab_Chimney_Door_02",
-        1.740, 1.760,
-        1.844, 2.183,
-        1.683, 2.447,
-        col, mat_ivory,
-        bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
-    )
-
-    # 4. R_WoodShelf_Rear_*: Open hollow 18 mm walnut shelf box (Y=2.185..2.800, X=1.740..2.100, Z=1.500..1.680)
+    # 3. R_WoodShelf_Rear_*: Open hollow 18 mm walnut shelf box (Y=1.500..2.023, X=1.740..2.100, Z=1.500..1.680)
     #    Open toward walkway (-X), zero overlap with R_UnderShelf_LED (Z=1.495..1.500),
     #    recessed 4 mm LED slot carved on inner ceiling of top board (X=2.025..2.065, Z=1.662..1.666)
     t_wood = 0.018
     build_box(
         "R_WoodShelf_Rear_Bottom",
         1.740, 2.100,
-        2.185, 2.800,
+        1.500, 2.023,
         1.500, 1.500 + t_wood,
         col, mat_wood,
         bevel_width=0.0015, bevel_segments=2, texel_scale=1.0,
@@ -763,9 +726,9 @@ def build_right_upper_cabinetry(
     # Top board with clean stepped recessed inner LED groove on underside (X=2.025..2.065)
     bm_top = bmesh.new()
     top_segs = [
-        (1.740, 2.025, 2.185, 2.800, 1.680 - t_wood, 1.680),  # front lip
-        (2.025, 2.065, 2.185, 2.800, 1.680 - t_wood + 0.004, 1.680),  # recessed LED slot
-        (2.065, 2.100, 2.185, 2.800, 1.680 - t_wood, 1.680),  # rear lip
+        (1.740, 2.025, 1.500, 2.023, 1.680 - t_wood, 1.680),  # front lip
+        (2.025, 2.065, 1.500, 2.023, 1.680 - t_wood + 0.004, 1.680),  # recessed LED slot
+        (2.065, 2.100, 1.500, 2.023, 1.680 - t_wood, 1.680),  # rear lip
     ]
     for px0, px1, py0, py1, pz0, pz1 in top_segs:
         res = bmesh.ops.create_cube(bm_top, size=1.0)
@@ -782,7 +745,7 @@ def build_right_upper_cabinetry(
     build_box(
         "R_WoodShelf_Rear_EndFront",
         1.740, 2.100,
-        2.185, 2.185 + t_wood,
+        1.500, 1.500 + t_wood,
         1.500 + t_wood, 1.680 - t_wood,
         col, mat_wood,
         bevel_width=0.0015, bevel_segments=2, texel_scale=1.0,
@@ -790,7 +753,7 @@ def build_right_upper_cabinetry(
     build_box(
         "R_WoodShelf_Rear_EndRear",
         1.740, 2.100,
-        2.800 - t_wood, 2.800,
+        2.023 - t_wood, 2.023,
         1.500 + t_wood, 1.680 - t_wood,
         col, mat_wood,
         bevel_width=0.0015, bevel_segments=2, texel_scale=1.0,
@@ -798,17 +761,17 @@ def build_right_upper_cabinetry(
     build_box(
         "R_WoodShelf_Rear_Back",
         2.100 - t_wood, 2.100,
-        2.185 + t_wood, 2.800 - t_wood,
+        1.500 + t_wood, 2.023 - t_wood,
         1.500 + t_wood, 1.680 - t_wood,
         col, mat_wood,
         bevel_width=0.0015, bevel_segments=2, texel_scale=1.0,
     )
 
-    # 5. R_UpperCab_Rear_* (Y=2.185..2.800, Z=1.680..2.450, under Ceiling_Beam_Rear)
+    # 4. R_UpperCab_Rear_* (Y=1.500..2.023, Z=1.680..2.450)
     build_box(
         "R_UpperCab_Rear_Carcass",
         1.760, 2.100,
-        2.185, 2.800,
+        1.500, 2.023,
         1.680, 2.450,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
@@ -816,7 +779,7 @@ def build_right_upper_cabinetry(
     build_box(
         "R_UpperCab_Rear_Door_01",
         1.740, 1.760,
-        2.187, 2.491,
+        1.502, 1.760,
         1.683, 2.447,
         col, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
@@ -824,7 +787,43 @@ def build_right_upper_cabinetry(
     build_box(
         "R_UpperCab_Rear_Door_02",
         1.740, 1.760,
-        2.494, 2.798,
+        1.763, 2.021,
+        1.683, 2.447,
+        col, mat_ivory,
+        bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
+    )
+
+    # 5. R_UpperCab_Chimney_* (Y=2.025..2.800, Z=1.680..2.450, under Ceiling_Beam_Rear)
+    #    U-notched around flue duct clearance zone X=1.835..2.100, Y=2.265..2.555
+    pts_chim_carcass = [
+        (1.760, 2.025),
+        (2.100, 2.025),
+        (2.100, 2.265),
+        (1.835, 2.265),
+        (1.835, 2.555),
+        (2.100, 2.555),
+        (2.100, 2.800),
+        (1.760, 2.800),
+    ]
+    build_prism_from_xy(
+        "R_UpperCab_Chimney_Carcass",
+        pts_chim_carcass,
+        1.680, 2.450,
+        col, mat_ivory,
+        bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
+    )
+    build_box(
+        "R_UpperCab_Chimney_Door_01",
+        1.740, 1.760,
+        2.027, 2.411,
+        1.683, 2.447,
+        col, mat_ivory,
+        bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
+    )
+    build_box(
+        "R_UpperCab_Chimney_Door_02",
+        1.740, 1.760,
+        2.414, 2.798,
         1.683, 2.447,
         col, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
@@ -880,7 +879,7 @@ def build_left_cabinetry_and_shelf(
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
     )
 
-    # 2. L_SinkCab_* (Y=1.700..2.800: under-sink bay Y=1.700..2.350 + rear bay Y=2.350..2.800)
+    # 2. L_SinkCab_* (Y=1.700..2.800: mid bay Y=1.700..2.150 + rear under-sink bay Y=2.150..2.800)
     build_box(
         "L_SinkCab_Toekick",
         0.000, 0.520,
@@ -890,25 +889,25 @@ def build_left_cabinetry_and_shelf(
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
-        "L_SinkCab_Carcass_Under",
+        "L_SinkCab_Carcass_Rear",
         0.000, 0.560,
-        1.700, 2.350,
-        0.080, 0.610,
+        1.700, 2.150,
+        0.080, 0.815,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
-        "L_SinkCab_Carcass_Rear",
+        "L_SinkCab_Carcass_Under",
         0.000, 0.560,
-        2.350, 2.800,
-        0.080, 0.815,
+        2.150, 2.800,
+        0.080, 0.610,
         col, mat_ivory,
         bevel_width=0.0015, bevel_segments=2, texel_scale=0.8,
     )
     build_box(
         "L_SinkCab_Door_01",
         0.560, 0.580,
-        1.703, 2.023,
+        1.703, 2.147,
         0.083, 0.812,
         col, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
@@ -916,7 +915,7 @@ def build_left_cabinetry_and_shelf(
     build_box(
         "L_SinkCab_Door_02",
         0.560, 0.580,
-        2.027, 2.347,
+        2.153, 2.473,
         0.083, 0.812,
         col, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
@@ -924,7 +923,7 @@ def build_left_cabinetry_and_shelf(
     build_box(
         "L_SinkCab_Door_03",
         0.560, 0.580,
-        2.353, 2.797,
+        2.477, 2.797,
         0.083, 0.812,
         col, mat_ivory,
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
@@ -1012,13 +1011,14 @@ def build_left_countertop_sink_and_faucet(
     col = scene_utils.COL_COUNTERTOPS
 
     # 1. L_Countertop_Main (single seamless manifold slab with rounded-corner sink cutout)
+    #    Sink positioned 1 inch (0.025 m) from rear window wall Y=2.800 -> Y=2.275..2.775
     build_countertop_with_cutout(
         "L_Countertop_Main",
         x0=0.000, x1=0.615,
         y0=0.000, y1=2.800,
         z0=0.815, z1=0.850,
         cx0=0.080, cx1=0.520,
-        cy0=1.780, cy1=2.280,
+        cy0=2.275, cy1=2.775,
         col_name=col,
         mat=mat_stone,
         corner_radius=0.018,
@@ -1042,7 +1042,7 @@ def build_left_countertop_sink_and_faucet(
     build_undermount_sink_basin(
         "L_Sink_Basin",
         ix0=0.080, ix1=0.520,
-        iy0=1.780, iy1=2.280,
+        iy0=2.275, iy1=2.775,
         z_outer_bot=0.620,
         z_inner_bot=0.635,
         z_top=0.815,
@@ -1058,7 +1058,7 @@ def build_left_countertop_sink_and_faucet(
     # L_Sink_Drain: beveled stainless drain basket resting flush on z_inner_bot=0.635
     build_cylinder(
         "L_Sink_Drain",
-        center_xyz=(0.300, 2.030, 0.639),
+        center_xyz=(0.300, 2.525, 0.639),
         radius1=0.046,
         radius2=0.043,
         depth=0.008,
@@ -1069,92 +1069,105 @@ def build_left_countertop_sink_and_faucet(
         bevel_segments=1,
     )
 
-    # 3. L_Faucet_*: High-arc gooseneck pull-down mixer faucet (36 radial segments, MESH + UVMap)
-    fx, fy = 0.048, 2.030
-    # Base escutcheon (Z=0.850..0.864) + lower mixer body (Z=0.864..0.960)
-    build_cylinder(
-        "L_Faucet_Base",
-        center_xyz=(fx, fy, 0.857),
-        radius1=0.025,
-        radius2=0.023,
-        depth=0.014,
-        col_name=col,
-        mat=mat_steel,
-        segments=36,
-        bevel_width=0.0015,
-        bevel_segments=2,
-    )
-    build_cylinder(
-        "L_Faucet_Stem",
-        center_xyz=(fx, fy, 0.963),
-        radius1=0.018,
-        radius2=0.015,
-        depth=0.198,
-        col_name=col,
-        mat=mat_steel,
-        segments=36,
-        bevel_width=0.0015,
-        bevel_segments=2,
+    # 3. L_Faucet_*: Wall-mounted stainless-steel mixer tap on Wall_Left (X=0.000) above sink
+    fy = 2.525
+    fz = 1.060
+
+    # Sleek beveled wall escutcheon plate flush against Wall_Left (X=0.000..0.012)
+    build_box(
+        "L_Faucet_WallPlate",
+        0.000, 0.012,
+        fy - 0.085, fy + 0.035,
+        fz - 0.028, fz + 0.028,
+        col, mat_steel,
+        bevel_width=0.002, bevel_segments=2, texel_scale=2.0,
     )
 
-    # Side mixer lever (boss + angled beveled handle on -Y side, flush against Stem at Y=2.012)
+    # Mixer valve housing & single-lever handle on -Y side of spout
+    build_cylinder(
+        "L_Faucet_MixerBody",
+        center_xyz=(0.030, fy - 0.055, fz),
+        radius1=0.020,
+        radius2=0.018,
+        depth=0.036,
+        col_name=col,
+        mat=mat_steel,
+        segments=36,
+        bevel_width=0.0015,
+        bevel_segments=2,
+        axis="X",
+    )
     build_cylinder(
         "L_Faucet_LeverBoss",
-        center_xyz=(fx, fy - 0.026, 0.910),
-        radius1=0.010,
-        radius2=0.009,
-        depth=0.016,
+        center_xyz=(0.053, fy - 0.055, fz),
+        radius1=0.012,
+        radius2=0.011,
+        depth=0.012,
         col_name=col,
         mat=mat_steel,
         segments=32,
         bevel_width=0.001,
         bevel_segments=1,
-        axis="Y",
+        axis="X",
     )
     build_cylinder(
         "L_Faucet_Lever",
-        center_xyz=(fx + 0.026, fy - 0.0385, 0.910),
+        center_xyz=(0.062, fy - 0.055, fz + 0.034),
         radius1=0.0045,
-        radius2=0.0035,
+        radius2=0.0038,
         depth=0.068,
         col_name=col,
         mat=mat_steel,
         segments=24,
         bevel_width=0.0008,
         bevel_segments=1,
+        axis="Z",
+    )
+
+    # Spout wall collar at (X=0.021, Y=fy, Z=fz)
+    build_cylinder(
+        "L_Faucet_SpoutBase",
+        center_xyz=(0.021, fy, fz),
+        radius1=0.017,
+        radius2=0.015,
+        depth=0.018,
+        col_name=col,
+        mat=mat_steel,
+        segments=36,
+        bevel_width=0.0015,
+        bevel_segments=2,
         axis="X",
     )
 
-    # Smooth 36-segment swept gooseneck spout (starts flush on top of stem at Z=1.062,
-    # rises cleanly to Z=1.225 arch apex, descends to pull-down nozzle at X=0.250, Z=1.028)
+    # Smooth 36-segment wall-mounted swivel spout extending over sink center (X=0.265, Z=0.975)
     spine_pts: list[Vector] = []
     spine_radii: list[float] = []
 
-    # Vertical rise from Z=1.062 to 1.125
-    for k in range(4):
-        t = k / 3.0
-        spine_pts.append(Vector((fx, fy, 1.062 + t * 0.063)))
-        spine_radii.append(0.012)
+    # Horizontal projection from X=0.028 to 0.215 at Z=fz
+    for k in range(5):
+        t = k / 4.0
+        spine_pts.append(Vector((0.028 + t * (0.215 - 0.028), fy, fz)))
+        spine_radii.append(0.011)
 
-    # 180-deg high gooseneck arch centered at (X = fx + 0.101, Z = 1.125), R = 0.101
-    arch_r = 0.101
-    arch_cx = fx + arch_r
-    arch_cz = 1.125
-    n_arc = 22
+    # 90-degree downward bend centered at (X=0.215, Z=fz - 0.050), R=0.050
+    bend_r = 0.050
+    bend_cx = 0.215
+    bend_cz = fz - bend_r
+    n_arc = 14
     for k in range(1, n_arc + 1):
-        ang = math.pi * (1.0 - k / n_arc)  # pi -> 0
-        px = arch_cx + arch_r * math.cos(ang)
-        pz = arch_cz + arch_r * math.sin(ang)
+        ang = math.pi * 0.5 * (1.0 - k / n_arc)  # pi/2 -> 0
+        px = bend_cx + bend_r * math.cos(ang)
+        pz = bend_cz + bend_r * math.sin(ang)
         spine_pts.append(Vector((px, fy, pz)))
-        spine_radii.append(0.012)
+        spine_radii.append(0.011)
 
-    # Pull-down spray nozzle tip descending to Z=1.028 (flared aerator head)
-    tip_x = arch_cx + arch_r
+    # Flared aerator nozzle tip descending to Z=0.975 over sink
+    tip_x = bend_cx + bend_r
     nozzle_steps = [
-        (1.105, 0.012),
-        (1.088, 0.0145),
-        (1.058, 0.0165),
-        (1.028, 0.0185),
+        (1.000, 0.011),
+        (0.992, 0.0135),
+        (0.982, 0.0150),
+        (0.975, 0.0160),
     ]
     for nz, nr in nozzle_steps:
         spine_pts.append(Vector((tip_x, fy, nz)))

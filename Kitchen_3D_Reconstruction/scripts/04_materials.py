@@ -928,10 +928,12 @@ def build_all_m4_materials() -> dict[str, bpy.types.Material]:
     )
     mats["Mat_Window_Frame"] = scene_utils.create_principled_material(
         "Mat_Window_Frame",
-        base_color=(0.040, 0.036, 0.033, 1.0),
-        metallic=0.85,
-        roughness=0.28,
-        specular_ior_level=0.52,
+        base_color=(0.88, 0.89, 0.90, 1.0),
+        metallic=0.05,
+        roughness=0.25,
+        specular_ior_level=0.50,
+        coat_weight=0.25,
+        coat_roughness=0.12,
     )
     mats["Mat_Appliance_White"] = scene_utils.create_principled_material(
         "Mat_Appliance_White",
@@ -1134,7 +1136,6 @@ def verify_m4_hygiene() -> None:
         "Mat_LG_Fridge_UI",
         "Mat_LG_Washer_UI",
         "Mat_Dishwasher_UI",
-        "potted_plant_01_leaves",
         "wicker_basket_01",
         "food_apple_01",
         "sweet_potato",
