@@ -448,18 +448,18 @@ def rebuild_lighting_and_fixtures(exposure: float = -0.35) -> None:
     )
 
     # Right Shelf In-Shelf (seated inside M2's carved groove X=2.025..2.065, Z=1.662..1.666)
-    # and Under-Shelf LED strips (cleanly bounded under R_WoodShelf_Rear_Bottom Y=1.500..2.023)
+    # and Under-Shelf LED strips (cleanly bounded under R_WoodShelf_Rear_Bottom Y=0.920..2.023)
     _build_led_strip(
         "R_InShelf_LED",
         x0=2.028, x1=2.062,
-        y0=1.520, y1=2.005,
+        y0=0.940, y1=2.005,
         z0=1.6615, z1=1.6655,
         mat=mats["warm_led"],
     )
     _build_led_strip(
         "R_UnderShelf_LED",
         x0=2.028, x1=2.062,
-        y0=1.512, y1=2.011,
+        y0=0.932, y1=2.011,
         z0=1.4945, z1=1.4995,
         mat=mats["warm_led"],
     )
@@ -506,28 +506,28 @@ def rebuild_lighting_and_fixtures(exposure: float = -0.35) -> None:
     _create_light(
         "Light_RightShelf_In",
         light_type="AREA",
-        location=(2.005, 1.762, 1.648),
+        location=(2.005, 1.472, 1.648),
         rotation=(0.0, math.radians(18.0), 0.0),
-        energy=7.0,
+        energy=10.5,
         color=led_warm_color,
         visible_camera=False,
         visible_glossy=False,
         size=0.06,
-        size_y=0.45,
+        size_y=0.96,
         shape="RECTANGLE",
         spread_deg=105.0,
     )
     _create_light(
         "Light_RightShelf_Under",
         light_type="AREA",
-        location=(1.995, 1.762, 1.484),
+        location=(1.995, 1.472, 1.484),
         rotation=(0.0, math.radians(14.0), 0.0),
-        energy=9.5,
+        energy=13.5,
         color=led_warm_color,
         visible_camera=False,
         visible_glossy=False,
         size=0.08,
-        size_y=0.47,
+        size_y=0.98,
         shape="RECTANGLE",
         spread_deg=105.0,
     )

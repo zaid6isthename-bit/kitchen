@@ -682,14 +682,14 @@ def build_right_upper_cabinetry(
         bevel_width=0.002, bevel_segments=2, texel_scale=0.8,
     )
 
-    # 3. R_WoodShelf_Rear_*: Open hollow 18 mm walnut shelf box (Y=1.500..2.023, X=1.740..2.100, Z=1.500..1.680)
-    #    Open toward walkway (-X), zero overlap with R_UnderShelf_LED (Z=1.495..1.500),
-    #    recessed 4 mm LED slot carved on inner ceiling of top board (X=2.025..2.065, Z=1.662..1.666)
+    # 3. R_WoodShelf_Rear_*: Open hollow 18 mm walnut shelf box (Y=0.920..2.023, X=1.740..2.100, Z=1.500..1.680)
+    #    Runs continuously from the fridge (Y=0.920) to the chimney (Y=2.023), open toward walkway (-X),
+    #    zero overlap with R_UnderShelf_LED (Z=1.495..1.500), recessed 4 mm LED slot on underside of top board
     t_wood = 0.018
     build_box(
         "R_WoodShelf_Rear_Bottom",
         1.740, 2.100,
-        1.500, 2.023,
+        0.920, 2.023,
         1.500, 1.500 + t_wood,
         col, mat_wood,
         bevel_width=0.0015, bevel_segments=2, texel_scale=1.0,
@@ -697,9 +697,9 @@ def build_right_upper_cabinetry(
     # Top board with clean stepped recessed inner LED groove on underside (X=2.025..2.065)
     bm_top = bmesh.new()
     top_segs = [
-        (1.740, 2.025, 1.500, 2.023, 1.680 - t_wood, 1.680),  # front lip
-        (2.025, 2.065, 1.500, 2.023, 1.680 - t_wood + 0.004, 1.680),  # recessed LED slot
-        (2.065, 2.100, 1.500, 2.023, 1.680 - t_wood, 1.680),  # rear lip
+        (1.740, 2.025, 0.920, 2.023, 1.680 - t_wood, 1.680),  # front lip
+        (2.025, 2.065, 0.920, 2.023, 1.680 - t_wood + 0.004, 1.680),  # recessed LED slot
+        (2.065, 2.100, 0.920, 2.023, 1.680 - t_wood, 1.680),  # rear lip
     ]
     for px0, px1, py0, py1, pz0, pz1 in top_segs:
         res = bmesh.ops.create_cube(bm_top, size=1.0)
@@ -716,7 +716,7 @@ def build_right_upper_cabinetry(
     build_box(
         "R_WoodShelf_Rear_EndFront",
         1.740, 2.100,
-        1.500, 1.500 + t_wood,
+        0.920, 0.920 + t_wood,
         1.500 + t_wood, 1.680 - t_wood,
         col, mat_wood,
         bevel_width=0.0015, bevel_segments=2, texel_scale=1.0,
@@ -732,7 +732,7 @@ def build_right_upper_cabinetry(
     build_box(
         "R_WoodShelf_Rear_Back",
         2.100 - t_wood, 2.100,
-        1.500 + t_wood, 2.023 - t_wood,
+        0.920 + t_wood, 2.023 - t_wood,
         1.500 + t_wood, 1.680 - t_wood,
         col, mat_wood,
         bevel_width=0.0015, bevel_segments=2, texel_scale=1.0,
